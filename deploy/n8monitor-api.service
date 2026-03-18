@@ -1,0 +1,23 @@
+[Unit]
+Description=n8monitor API Server
+After=network.target n8monitor-poller.service
+
+[Service]
+Type=simple
+User=n8monitor
+Group=n8monitor
+WorkingDirectory=/opt/n8monitor
+EnvironmentFile=-/etc/n8monitor/env
+Environment=N8MONITOR_CONFIG=/etc/n8monitor/config.yaml
+ExecStart=/opt/n8monitor/venv/bin/uvicorn server.main:app \
+    --host 0.0.0.0 \
+    --port 8080 \
+    --log-level info
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=n8monitor-api
+
+[Install]
+WantedBy=multi-user.target
