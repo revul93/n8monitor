@@ -1,0 +1,21 @@
+[Unit]
+Description=n8monitor Ping Poller
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=n8monitor
+Group=n8monitor
+WorkingDirectory=/opt/n8monitor
+EnvironmentFile=-/etc/n8monitor/env
+Environment=N8MONITOR_CONFIG=/etc/n8monitor/config.yaml
+ExecStart=/opt/n8monitor/venv/bin/python -m poller.poller
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=n8monitor-poller
+
+[Install]
+WantedBy=multi-user.target

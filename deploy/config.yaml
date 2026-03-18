@@ -1,0 +1,48 @@
+project:
+  name: n8monitor
+
+server:
+  bind_host: 0.0.0.0
+  port: 8080
+
+storage:
+  sqlite_path: /var/lib/n8monitor/n8monitor.db
+
+polling:
+  interval_seconds: 10
+  ping_count: 3
+  timeout_seconds: 2
+  retention_days: 30
+  dns_cache_ttl_seconds: 60
+
+targets:
+  - name: gw_isp1
+    host: 1.1.1.1
+  - name: gw_isp2
+    host: 8.8.8.8
+  - name: gw_core
+    host: 9.9.9.9
+
+alerting:
+  enabled: true
+  send_recovery: true
+  cooldown_seconds: 900
+  rules:
+    - name: down_3x
+      type: consecutive_failures_gte
+      value: 3
+    - name: loss_50
+      type: loss_pct_gte
+      value: 50
+    - name: rtt_200
+      type: rtt_avg_ms_gte
+      value: 200
+  email:
+    smtp_host: smtp.example.com
+    smtp_port: 587
+    starttls: true
+    username: ${SMTP_USER}
+    password: ${SMTP_PASS}
+    from: n8monitor@example.com
+    to:
+      - netops@example.com

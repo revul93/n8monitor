@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Node / React
+web/node_modules/
+web/dist/
+
+# SQLite
+*.db
+*.db-wal
+*.db-shm
+
+# Environment secrets
+.env
+env
+
+# OS
+.DS_Store
+*.swp
